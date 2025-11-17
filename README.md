@@ -4,52 +4,55 @@ Transfert de fichiers sécurisé
 
 Ce projet met en place un système Client–Serveur sécurisé pour le transfert de fichiers via TCP, avec chiffrement AES et contrôle d’intégrité SHA-256.
 
-Description du Projet
+1- Description du Projet
+
 Le système permet :
 
-La transmission sécurisée de fichiers entre un client et un serveur.
+  - La transmission sécurisée de fichiers entre un client et un serveur.
 
-L’authentification des utilisateurs avant tout transfert.
+  - L’authentification des utilisateurs avant tout transfert.
 
-La vérification d’intégrité des fichiers grâce au SHA-256.
+  - La vérification d’intégrité des fichiers grâce au SHA-256.
 
-Le chiffrement des fichiers via AES pour garantir la confidentialité.
+  - Le chiffrement des fichiers via AES pour garantir la confidentialité.
 
-La gestion de plusieurs clients simultanément (multi-threading côté serveur).
+  - La gestion de plusieurs clients simultanément (multi-threading côté serveur).
 
-Objectifs
+2- Objectifs
+
 1.Implémenter un protocole en trois phases :
 
-Authentification
+  - Authentification
 
-Négociation des métadonnées du fichier
+  - Négociation des métadonnées du fichier
 
-Transfert et vérification du fichier
+ - Transfert et vérification du fichier
 
 2.Sécuriser les transferts avec :
 
-AES (128 bits, ECB/PKCS5Padding)
+   - AES (128 bits, ECB/PKCS5Padding)
 
-SHA-256 pour garantir l’intégrité
+   - SHA-256 pour garantir l’intégrité
 
 3.Créer un serveur TCP capable de gérer plusieurs clients simultanément.
 
 4.Créer un client console interactif pour préparer et envoyer un fichier.
 
-Architecture du Système
+3- Architecture du Système
+
 Le projet se compose de deux modules principaux :
 
 3.1 SecureFileServer (serveur)
 
-Écoute sur un port TCP défini (par défaut 9000).
+- Écoute sur un port TCP défini (par défaut 9000).
 
-Chaque connexion est prise en charge par un thread dédié (ClientTransferHandler).
+- Chaque connexion est prise en charge par un thread dédié (ClientTransferHandler).
 
-Gère le protocole en trois phases :
+- Gère le protocole en trois phases :
 
-Authentification : login + mot de passe → AUTH_OK / AUTH_FAIL.
+     . Authentification : login + mot de passe → AUTH_OK / AUTH_FAIL.
 
-Négociation : envoie des métadonnées du fichier → READY_FOR_TRANSFER.
+     . Négociation : envoie des métadonnées du fichier → READY_FOR_TRANSFER.
 
 3.Transfert : réception du fichier chiffré, déchiffrement AES, vérification SHA-256 → TRANSFER_SUCCESS / TRANSFER_FAIL.
 
@@ -102,7 +105,7 @@ Structure du Répertoire /src └── securefile ├── SecureFileServer.ja
 
 README.md # Documentation du projet
 
-Exécution
+6- Exécution
 
 6.1 Lancer le serveur
 
